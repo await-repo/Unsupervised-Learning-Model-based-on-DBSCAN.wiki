@@ -64,7 +64,7 @@ Los modelos fueron calificados a través de métricas de evaluación interna, es
 Tomando en cuenta las métricas descritas anteriormente se formuló la función fitness la cual adapta los valores según las escalas en que son producidos los resultados por las métricas para que cada uno de los criterios aporte una porción 
 significativa a la calificación total de una hipótesis. Resultando en la siguiente fórmula para calificar las hipótesis producidas:
 
-$$ F = \frac{10}{DB} + \frac{s}{1000} + \frac{1000}{R} $$
+$$F = \frac{10}{DB} + \frac{s}{1000} + \frac{1000}{R}$$
 
 Donde: 
 
