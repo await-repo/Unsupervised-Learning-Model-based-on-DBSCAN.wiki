@@ -51,7 +51,7 @@ Los modelos fueron calificados a través de métricas de evaluación interna, es
 
     Una opción sencilla para construir $𝑅_{𝑖𝑗}$ para que sea no negativa simétrica es:
 
-    $$ R_{ij} = \frac{s_i + s_j}{d_{ij}}$$
+    $$R_{ij} = \frac{s_i + s_j}{d_{ij}}$$
 
     Entonces el índice de Davies-Bouldin se define como:
     
