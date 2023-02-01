@@ -238,3 +238,104 @@ El valor de 50 individuos se debe mantener en todas las generaciones ya que cuan
 **Creación de los Hijos y Elitismo.**
 
 Una vez que la ruleta de selección ha escogido a las 20 parejas, estas iniciaran el proceso de cruce donde cada pareja creara a dos hijos. En el proceso de cruce existe una posibilidad de que los hijos sean idénticos (gemelos) , pero solo uno de los hijos será añadido a la nueva población, este proceso de que aparezcan gemelos es muy poco probable, pero cuando sucede puede causar que la cantidad total de hijos sea menor a la esperada de 40, es aquí donde surge el concepto de elitismo, este método sirve para mantener a los mejores individuos de la población anterior, cuando el número de hijos se mantiene constante en 40 el elitismo solo añadirá a los mejores 10 individuos de la población anterior, pero si los hijos son menores a 40 el elitismo tendrá que subir la cifra para completar la cantidad fija de 50. Como se mencionó anteriormente es muy poco probable que la cantidad de hijos sea menor a 40, pero cuando sucede el método de elitismo estará listo para buscar a los mejores de la población anterior a fin de garantizar una población constante de 50 individuos únicos.
+
+Nuestro algoritmo genético debe garantizar que no sólo seleccione de entre lo mejor que se ha encontrado, sino procurar encontrar mejores individuos. En la estrategia de selección normalmente se incluye un elemento extra que sirve como una fijación. Si sólo se hace selección forzando que sea más probable elegir al mejor individuo de la población, pero sin asegurarlo, es posible que este individuo se pierda y no forme parte de la siguiente generación. Para evitar lo anterior se fuerza la selección de los mejores individuos de la generación para pasar intactos a la siguiente. A esta estrategia se le denomina elitismo y puede ser generalizada especificando que permanezcan en la población los mejores individuos de las pasadas generaciones. Para nuestro caso el elitismo siempre es mayor o igual a 10, el número dependerá la poca probabilidad de que existan gemelos en los hijos, ya que si hay gemelos la cantidad de individuos únicos será menor a 40.
+
+Es importante mencionar que el algoritmo genético siempre ejecuta el elitismo en cada generación. Lo cual garantiza que las generaciones no se quedaran estancadas o en el peor de los casos disminuya la calidad de los individuos. El elitismo provee de una oportunidad para que la población pueda mejorar su calidad generación tras generación.
+
+**Se aplica mutación a los hijos, se evalúa a la población sin fitness y se genera a la nueva población.**
+
+La nueva población está compuesta por los hijos creados más los individuos escogidos por elitismo, siempre garantizando un tamaño constante de 50 individuos en la población, como los individuos elegidos por elitismo ya cuentan con una evaluación fitness no es requerido que se intente aplicar un factor de mutación sobre ellos ya que como se mencionó en el punto donde se enfoca sobre la mutación, una mutación aplicada en los mejores individuos tiene más posibilidad de producir un resultado peor en su evaluación fitness que de poder mejorarla, es por esto que se decidió aplicar un factor de mutación sobre los nuevos individuos, esto puede potenciar a un porcentaje bajo de los hijos a mejorar en su evaluación fitness. Como el porcentaje de mutación debe ser muy pequeño ya no es común encontrar altos rangos de mutación, se decidió que el porcentaje de mutación estaría aplicado para un 5% de los hijos de la población lo cual garantiza que solo 2 hijos muten.
+
+Una vez que se estableció el porcentaje de mutación para los hijos y se eligieron a los hijos a mutar (aleatoriamente). Se procede a aplicar la evaluación de la función fitness para obtener su puntuación.
+
+Cuando se tienen a los mejores individuos elegidos por elitismo y los hijos evaluados, estos se unen para conformar a la nueva población. Es así como la anterior población pasa a ser sustituida por esta.
+
+## **Operador de mutación**
+
+Después de los cruces se debe de asignar un factor de mutación, se asigna un porcentaje bajo tal que solo muy pocos de los individuos reciban la mutación, eneste caso, nuestro porcentaje de mutación seleccionado fue de un 5% , el factor de mutación será uniforme ya que a priori no conocemos el mejor resultado, se ha encontrado en diversos artículos que las mutaciones uniformes pueden garantizaruna variabilidad correcta en los individuos mutados ya que inicialmente no conocemos el mejor resultado posible y tratar de darle un enfoque exclusivo de individuos a la mutación podría ser contraproducente. La mutación uniforme garantiza que todos los individuos tienen la misma posibilidad de mutar, se podría pensar que si damos enfoque a los individuos con peor evaluación para mutar estos eventualmente tendrían que mejorar, el problema es que la mutación dentro de la cadena de bits se produce aleatoriamente cambiando un solo bit, este ajuste podría determinar un cambio completamente drástico en el individuo mutado ya que tanto puede empeorar el resultado como lo pueden mejorar. Invariablemente si mutamos un individuo que ya tenía un fitness bajo, es posible que este de igual forma no se reproduzca y además, por el factor de elitismo este individuo no pasaría a la siguiente generación, por consiguiente el factor de mutación se desaprovecharía, ahora viendo el panorama contrario, el hecho de que existiera un enfoque especifico solamente para los mejores fitness es de igual forma contraproducente puesto que si el fitness ya representa un buen valor no tendría sentido generar un factor de mutación en estos individuos porque es más probable que altere su cadena de bits ocasionando un fitness menor al que ya tenía, como es un solo bit el que será mutado, el efecto de alterarlo en una cadena de bits que ya tiene un buen resultado puede generar con más posibilidad un resultado menor.
+
+Es así como la mutación uniforme garantiza que todos los individuos tengan la misma posibilidad de ser seleccionados mientras no se haya cumplido el porcentaje de individuos admitidos para la mutación.
+
+Considerando que existirá un criterio de elitismo que rescatara a los mejores 10 individuos de la población anterior y los incluirá en la nueva población con los 40 hijos creados, nuestro factor de mutación ya no debería ser aplicable sobre los 10 individuos que ya presentaron los mejores fitness de la población anterior, es así como el factor de mutación solo será aplicable siempre en los hijos generados. Considerando que la población de hijos siempre está regulada para que sean exclusivamente 40 y tomando en cuenta que el factor de mutación siempre deberá ser 5% esto genera que la cantidad de individuos a mutar sean 2.
+
+Esto producirá finalmente a la nueva población conformada por 50 individuos, los 10 mejores de la población anterior, 38 hijos sin alteraciones y 2 hijos sometidos a mutación.
+
+## **Resultados**
+
+>**Nota**
+>
+> Deacuerdo a un análisis empírico encontramos los parámetros que optimizan los resultados del cluster para DBSCAN. A continuación se mostrarán diversos resultados a través de gráficos, estadísticas y gráficas, donde podemos observar la mejora en el ajuste de los clusters. **A priori no conocemos el mejor ajuste de parámetros en términos de clusters**
+
+A continuación, se muestran los resultados obtenidos ejecutando el algoritmo genético descrito en secciones anteriores (mostrando los atributos promedio entre los individuos pertenecientes a una generación).
+
+![Grafica1](https://user-images.githubusercontent.com/115047831/216021069-c349d8f5-a0e0-41a3-a4e3-f6d1983a7521.PNG)
+
+*Gráfica 1 Comportamiento del promedio de épsilon respecto al avance de generaciones*
+
+Como se pude observar en la gráfica 1 los valores de épsilon que producen mejores resultados tienden a colocarse a un rango entre 13 y 14.2, mientras que los valores de puntos mínimos que produce mejores resultados según la función fitness se encontraron entre 970 y 1000.
+
+![Grafica2](https://user-images.githubusercontent.com/115047831/216022080-c40f2619-3879-4c8e-8f7e-c269a4425d50.PNG)
+
+*Gráfica 2 Comportamiento del promedio de los puntos mínimos respecto al avance de generaciones*
+
+Finalmente podemos comprobar por los resultados mostrados en la **gráfica 3** tanto que el algoritmo genético funciono de forma adecuada produciendo cada vez generaciones con mejores resultados promedio (los individuos de una generación recibían una mejor calificación), como que cada vez se mantenían más estables estas mejoras.
+
+![Grafica3](https://user-images.githubusercontent.com/115047831/216022474-429f42d6-7366-4a30-9cea-341aec76df35.PNG)
+
+*Gráfica 3 Comportamiento del promedio del fitness respecto al avance de generaciones*
+
+Adicionalmente se muestra **(grafica 4)** la relación entre ambos hiperparámetros y el desempeño que tenían, siendo cada uno de los puntos una generación, se puede observar la tendencia en generaciones más evolucionadas.
+
+![Grafica4](https://user-images.githubusercontent.com/115047831/216023255-51a2d4a5-d9f3-4d44-87bb-8fd78e6db358.PNG)
+
+*Gráfica 4 Comportamiento promedio de individuos respecto a los valores de hiperparámetros por generación*
+
+A continuación, se muestra la evolución del algoritmo genético a través del comportamiento de individuos en concreto (los mejores de su generación).
+
+![Grafica5](https://user-images.githubusercontent.com/115047831/216023920-dbb471fb-6516-4278-9c6d-671ade01f9c9.PNG)
+
+*Gráfica 5 Set de datos completo*
+
+Resultados de aplicar DBCAN al set de datos con los parámetros producidos por las mejores hipótesis según su generación:
+
+**Generación 1:**
+
+* E = 15.4
+* Puntos mínimos = 964
+* F = 29.451
+
+![Grafica6](https://user-images.githubusercontent.com/115047831/216025005-210632be-8cb9-47fa-a2d8-cd0299ac95db.PNG)
+
+*Gráfica 6 Clusters producidos por DBSCAN a partir de hiperparámetros de mejor hipótesis generación 1*
+
+**Generación 2:**
+* E = 11.7
+* Puntos mínimos = 482
+* F = 31.467
+
+![Grafica7](https://user-images.githubusercontent.com/115047831/216025740-ec0084a9-10e6-436c-924c-2a36e86fa994.PNG)
+
+*Gráfica 7 Clusters producidos por DBSCAN a partir de hiperparámetros de mejor hipótesis generación 2*
+
+**Generación 6:**
+
+* E = 14.2
+* Puntos mínimos = 1018
+* F = 32.506
+
+![Grafica8](https://user-images.githubusercontent.com/115047831/216026585-b86fc64c-53bd-4b98-b4f7-31fcc057ed70.PNG)
+
+*Gráfica 8 Clusters producidos por DBSCAN a partir de hiperparámetros de mejor hipótesis generación 6*
+
+**Generación 30:**
+
+* E = 14.3
+* Puntos mínimos = 1009
+* F = 32.558
+
+![Grafica9](https://user-images.githubusercontent.com/115047831/216027360-53a6cb52-3d31-4876-8d7d-6175ada6e683.PNG)
+
+*Gráfica 9 Clusters producidos por DBSCAN a partir de hiperparámetros de mejor hipótesis generaciones 30 a 40*
+
+Resulta relevante resaltar que es justamente este individuo (el mejor evaluado de la generación 30) que se mantuvo como la mejor hipótesis hasta la última generación.
