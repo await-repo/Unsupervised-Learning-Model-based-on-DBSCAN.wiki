@@ -24,9 +24,9 @@ Los modelos fueron calificados a través de métricas de evaluación interna, es
 
     Para un conjunto de datos 𝐸 de tamaño 𝑛𝐸 que se ha agrupado en 𝑘 clusters, la puntuación Calinski-Harabasz 𝑠 se define como la relación entre la media de la dispersión entre clusters y la dispersión dentro de los mismos:
 
-    $$ s = \frac{tr(B_k)}{tr(W_k)} * \frac{n_E - k}{k - 1}  $$
+    $$s = \frac{tr(B_k)}{tr(W_k)} * \frac{n_E - k}{k - 1} $$
 
-    Donde $ tr(B_k) $ es el trazo de la matriz de dispersión entre grupos y  $ tr(W_k) $ es el trazo de la matriz de dispersión intragrupo definida por:
+    Donde $tr(B_k)$ es el trazo de la matriz de dispersión entre grupos y  $tr(W_k)$ es el trazo de la matriz de dispersión intragrupo definida por:
 
 
     $$W_k = \sum_{q = 1}^k \sum_{x \in C_q} (x - c_q)(x - c_q)^T $$
